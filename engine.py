@@ -227,7 +227,7 @@ def scan(
         if rsi_new:
             if rsi_zone == "oversold":
                 rsi_alert_label = "RSI 과매도 진입"
-                subprocess.Popen(["/home/aayoung1018/ai-trading-advisor/venv/bin/python", "/home/aayoung1018/ai-trading-advisor/notify.py", ticker, market], stdout=open("/home/aayoung1018/ai-trading-advisor/logs/auto_verify.log", "a"), stderr=subprocess.STDOUT)
+                subprocess.Popen(["flock", "-w", "1800", "/tmp/ai_verify.lock", "/home/aayoung1018/ai-trading-advisor/venv/bin/python", "/home/aayoung1018/ai-trading-advisor/notify.py", ticker, market], stdout=open("/home/aayoung1018/ai-trading-advisor/logs/auto_verify.log", "a"), stderr=subprocess.STDOUT)
             elif rsi_zone == "overbought":
                 rsi_alert_label = "RSI 과매수 진입"
             elif rsi_zone == "normal":
